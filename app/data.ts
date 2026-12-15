@@ -2,7 +2,7 @@
 
 export const profile = {
   name: "Syed Shaheer Ahmed",
-  role: "Full-Stack Developer (MERN)",
+  role: "Full-Stack Developer (MERN Stack)",
   location: "Karachi, Pakistan",
   email: "syedshaheerahmed90@gmail.com",
   github: "https://github.com/devshaheerx",
@@ -122,7 +122,7 @@ export const experience = [
     where: "Remote",
     points: [
       "Built and shipped three full-stack MERN apps: Orbit, Pulse, and an e-commerce store.",
-      "Designed secure REST APIs with JWT auth, bcrypt, validation, and role-based access.",
+      "Designed secure REST APIs with JWT authentication, bcrypt, input validation, and role-based access control.",
       "Received a Letter of Recommendation.",
     ],
   },
@@ -134,6 +134,7 @@ export const experience = [
     points: [
       "Built responsive interfaces and reusable components with React, Next.js, and TypeScript.",
       "Added smooth, performant animations with GSAP.",
+      "Worked in a production-grade team workflow using Git version control.",
     ],
   },
   {
@@ -149,12 +150,12 @@ export const experience = [
 ];
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "GSAP"] },
-  { group: "Backend", items: ["Node.js", "Express", "REST APIs", "Socket.io"] },
-  { group: "Database", items: ["MongoDB", "Mongoose", "Aggregation Pipeline"] },
-  { group: "Auth & security", items: ["JWT", "OAuth 2.0", "bcrypt", "Clerk", "Role-based access"] },
-  { group: "Tools", items: ["Git", "GitHub", "Postman", "Cloudinary", "Vercel"] },
-  { group: "Also", items: ["Python", "C++", "Arduino", "Raspberry Pi"] },
+  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "GSAP", "Responsive design"] },
+  { group: "Backend", items: ["Node.js", "Express", "REST APIs", "Socket.io", "Serverless functions"] },
+  { group: "Database", items: ["MongoDB", "Mongoose", "Aggregation Pipeline", "SQL (basic)"] },
+  { group: "Auth & security", items: ["JWT", "OAuth 2.0", "bcrypt", "Clerk", "Role-based access control"] },
+  { group: "Tools", items: ["Git", "GitHub", "Postman", "Cloudinary", "Vercel", "Docker (basic)", "Linux/Ubuntu (basic)"] },
+  { group: "Also", items: ["Python", "C++", "AI/ML fundamentals", "Arduino", "Raspberry Pi"] },
 ];
 
 export const awards = [
@@ -164,6 +165,7 @@ export const awards = [
 ];
 
 export const certifications = [
+  "Introduction to Modern AI, Cisco Networking Academy and MAJU, 100% on the final assessment",
   "Introduction to Internet of Things, Cisco (2025)",
   "Python Essentials 1 & 2, Cisco and OpenEDG (2023–2024)",
 ];

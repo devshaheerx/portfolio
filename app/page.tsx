@@ -174,14 +174,15 @@ export default function Home() {
               <div>
                 <SectionTitle icon={User} title="About me" />
                 <p className="reveal mt-6 max-w-[42rem] text-[18px] leading-relaxed">
-                  I graduated in 2026 with a B.E. in Computer Systems Engineering. Since then I&apos;ve completed three
-                  internships and shipped nine web projects, most of them full-stack apps with real authentication and
+                  I graduated in 2026 with a B.E. in Computer Systems Engineering. That same year I completed three
+                  internships, and I&apos;ve shipped nine web projects, most of them full-stack apps with real authentication and
                   real-time features.
                 </p>
                 <p className="reveal mt-4 max-w-[42rem] text-[17.5px] leading-relaxed text-muted">
                   Engineering taught me to build things that work outside a demo, from a robot that cleans creeks to
-                  the web apps I build today. I&apos;m open to junior roles in software engineering, full-stack and
-                  backend development, AI-powered applications, and cloud/DevOps.
+                  the web apps I build today. I also have a foundation in AI and machine learning, and trained a simple image
+                  classifier in a Cisco Networking Academy course. I&apos;m open to junior roles in software engineering,
+                  full-stack, front-end and back-end development, AI, cloud/DevOps, and QA.
                 </p>
 
                 <ul className="mt-8 grid gap-3 min-[560px]:max-md:grid-cols-3 xl:grid-cols-3">
