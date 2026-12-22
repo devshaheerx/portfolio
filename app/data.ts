@@ -47,6 +47,7 @@ export const featured: Project[] = [
     stack: ["React", "Node.js", "Express", "MongoDB", "Socket.io", "Tailwind CSS"],
     github: "https://github.com/devshaheerx/CodeAlpha_ProjectManagementTool",
     context: "CodeAlpha internship",
+    // Not deployed: Socket.io needs an always-on server. Runs locally from the README.
   },
   {
     name: "Ledger",
@@ -57,6 +58,7 @@ export const featured: Project[] = [
       "Production-grade sign-in: email OTP, Google and GitHub OAuth, and JWT refresh-token rotation with sessions across multiple devices.",
     stack: ["React", "Redux Toolkit", "Node.js", "Express", "MongoDB", "Passport.js"],
     github: "https://github.com/devshaheerx/expense-tracker",
+    live: "https://expense-tracker-client-zeta-taupe.vercel.app/",
   },
   {
     name: "Pulse",
@@ -64,9 +66,10 @@ export const featured: Project[] = [
     summary:
       "A social media platform with profiles, image posts, likes, follows, a personalized feed, and notifications.",
     hardPart:
-      "Making every write safe: JWT httpOnly-cookie auth, bcrypt hashing, input validation, and ownership checks on each change.",
-    stack: ["React", "Node.js", "Express", "MongoDB", "Cloudinary"],
+      "Making every write safe: JWT httpOnly-cookie auth, bcrypt hashing, input validation, and ownership checks on each change. The React app and Express API deploy together on Vercel, so the login cookie stays first-party in every browser.",
+    stack: ["React", "Node.js", "Express", "MongoDB", "Cloudinary", "Tailwind CSS"],
     github: "https://github.com/devshaheerx/CodeAlpha_SocialMediaPlatform",
+    live: "https://pulse-social-shaheer.vercel.app/",
     context: "CodeAlpha internship",
   },
   {
@@ -78,39 +81,45 @@ export const featured: Project[] = [
       "Running the Express API as a serverless function on Vercel while keeping redirects fast and analytics accurate.",
     stack: ["React", "Node.js", "Express", "MongoDB", "Vercel"],
     github: "https://github.com/devshaheerx/snip-url-shortener",
+    live: "https://snip-frontend-gamma.vercel.app/",
   },
 ];
 
-export const more: { name: string; what: string; stack: string; github: string }[] = [
+export const more: { name: string; what: string; stack: string; github: string; live?: string }[] = [
   {
     name: "E-Commerce Store",
-    what: "Product pages, cart, orders, and secure login",
-    stack: "MERN, JWT",
+    what: "Product listings and pages, cart, checkout, order history, secure login, and dark/light mode",
+    stack: "React, Tailwind CSS v4, Node.js, Express, MongoDB, JWT",
     github: "https://github.com/devshaheerx/CodeAlpha_EcommerceStore",
+    live: "https://code-alpha-ecommerce-store-iota.vercel.app/",
   },
   {
     name: "Brand Shop",
     what: "Storefront with persistent cart, live search, and filters",
     stack: "Next.js 16, Clerk",
     github: "https://github.com/devshaheerx/nextjs-ecommerce",
+    live: "https://nextjs-ecommerce-three-puce.vercel.app/",
   },
   {
     name: "Kanban Board",
     what: "Multi-board drag-and-drop task manager",
     stack: "React, Redux Toolkit, Recharts",
     github: "https://github.com/devshaheerx/react-redux-kanban-board",
+    live: "https://react-redux-kanban-board.vercel.app/",
   },
   {
     name: "Habit Tracker",
     what: "Streaks, progress charts, and per-user data",
     stack: "React, Context API, Recharts",
     github: "https://github.com/devshaheerx/react-habit-tracker",
+    live: "https://react-habit-tracker-seven.vercel.app/",
   },
   {
     name: "Weather App",
-    what: "Real-time temperature, humidity, wind speed, and local time for any city",
-    stack: "Vanilla JS, Tailwind CSS, WeatherAPI",
+    what: "Current weather, hourly chart, and multi-day forecast for any city, with a °C/°F toggle",
+    stack: "React, Vite, Tailwind CSS v4, WeatherAPI",
     github: "https://github.com/devshaheerx/weather-app",
+    live: "https://weather-app-three-gamma-32.vercel.app/",
   },
 ];
 
@@ -121,8 +130,9 @@ export const experience = [
     when: "Sep – Oct 2026",
     where: "Remote",
     points: [
-      "Built and shipped three full-stack MERN apps: Orbit, Pulse, and an e-commerce store.",
+      "Built three full-stack MERN apps end to end: Orbit, Pulse, and an e-commerce store. Pulse and the store are live on Vercel.",
       "Designed secure REST APIs with JWT authentication, bcrypt, input validation, and role-based access control.",
+      "Added real-time collaboration with Socket.io and responsive React and Tailwind CSS interfaces.",
       "Received a Letter of Recommendation.",
     ],
   },
@@ -150,12 +160,32 @@ export const experience = [
 ];
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: "Frontend", items: ["React", "Next.js", "TypeScript", "Redux Toolkit", "Tailwind CSS", "GSAP", "Responsive design"] },
-  { group: "Backend", items: ["Node.js", "Express", "REST APIs", "Socket.io", "Serverless functions"] },
-  { group: "Database", items: ["MongoDB", "Mongoose", "Aggregation Pipeline", "SQL (basic)"] },
-  { group: "Auth & security", items: ["JWT", "OAuth 2.0", "bcrypt", "Clerk", "Role-based access control"] },
-  { group: "Tools", items: ["Git", "GitHub", "Postman", "Cloudinary", "Vercel", "Docker (basic)", "Linux/Ubuntu (basic)"] },
-  { group: "Also", items: ["Python", "C++", "AI/ML fundamentals", "Arduino", "Raspberry Pi"] },
+  { group: "Languages", items: ["JavaScript (ES6+)", "TypeScript", "Python", "C++", "HTML5", "CSS3"] },
+  {
+    group: "Frontend",
+    items: ["React", "Next.js (App Router)", "Redux Toolkit", "Context API", "React Router", "Tailwind CSS v4", "GSAP", "Recharts", "Vite", "Axios"],
+  },
+  {
+    group: "Backend",
+    items: ["Node.js", "Express", "REST API design", "CRUD", "Socket.io (WebSockets)", "Serverless functions", "Cloudinary"],
+  },
+  { group: "Database", items: ["MongoDB", "Mongoose", "MongoDB Atlas", "Aggregation Pipeline", "NoSQL", "SQL (basic)"] },
+  {
+    group: "Auth & security",
+    items: ["JWT (httpOnly cookies)", "Refresh tokens", "OAuth 2.0 (Passport.js)", "bcrypt", "Clerk", "Role-based access control", "Rate limiting"],
+  },
+  {
+    group: "Tools & deployment",
+    items: ["Git", "GitHub", "Postman (API testing)", "Vercel", "dotenv", "Docker (basic)", "Linux/Ubuntu (basic)"],
+  },
+  {
+    group: "Engineering",
+    items: ["OOP", "Data structures & algorithms", "AI/ML fundamentals", "Arduino", "Raspberry Pi", "IoT"],
+  },
+  {
+    group: "Ways of working",
+    items: ["Responsive design", "Debugging", "Code review", "Team collaboration", "Teaching & mentoring", "Problem solving"],
+  },
 ];
 
 export const awards = [

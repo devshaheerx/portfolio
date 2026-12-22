@@ -133,24 +133,15 @@ section[id] {
   40% { opacity: 1; }
 }
 
-/* Hero entrance: text lines one after another, then the board */
-.hero-in > * {
-  animation: heroIn 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+/* Hero entrance: hidden until GSAP plays it (see components/GsapEffects.tsx).
+   The fallback shows the content anyway if scripts fail to load. */
+.js .hero-in > *,
+.js .board-in {
+  opacity: 0;
+  animation: show-anyway 0s 3s forwards;
 }
-.hero-in > *:nth-child(2) { animation-delay: 90ms; }
-.hero-in > *:nth-child(3) { animation-delay: 180ms; }
-.hero-in > *:nth-child(4) { animation-delay: 270ms; }
-.hero-in > *:nth-child(5) { animation-delay: 360ms; }
-.board-in {
-  animation: boardIn 1000ms 250ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-@keyframes heroIn {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes boardIn {
-  from { opacity: 0; transform: translateY(24px) scale(0.98); }
-  to { opacity: 1; transform: none; }
+@keyframes show-anyway {
+  to { opacity: 1; visibility: visible; }
 }
 
 /* Scroll reveal: plays every time an element enters the screen.
@@ -171,39 +162,20 @@ section[id] {
   transform: none;
 }
 
-/* Thin progress bar at the top that fills as you scroll */
+/* Thin progress bar at the top that fills as you scroll (driven by GSAP ScrollTrigger) */
 .scroll-progress {
-  display: none;
-}
-@supports (animation-timeline: scroll()) {
-  .scroll-progress {
-    display: block;
-    position: fixed;
-    inset: 0 0 auto 0;
-    z-index: 60;
-    height: 3px;
-    background: var(--color-amber);
-    transform-origin: left;
-    animation: grow-x linear both;
-    animation-timeline: scroll(root);
-  }
-}
-@keyframes grow-x {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 3px;
+  background: var(--color-amber);
+  transform-origin: left;
+  transform: scaleX(0);
 }
 
-/* Experience timeline: the line draws itself as you scroll */
-@supports (animation-timeline: view()) {
-  .timeline-fill {
-    animation: grow-y linear both;
-    animation-timeline: view();
-    animation-range: entry 10% cover 70%;
-  }
-}
-@keyframes grow-y {
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
+/* Experience timeline: the line draws itself as you scroll (driven by GSAP ScrollTrigger) */
+.timeline-fill {
+  transform-origin: top;
 }
 
 /* Gentle lift on cards */
@@ -223,9 +195,9 @@ section[id] {
   body { transition: none; }
   .board-card, .board-cursor { transition: none; }
   .pulse-dot, .typing span { animation: none; }
-  .hero-in > *, .board-in { animation: none; }
+  .js .hero-in > *, .js .board-in { opacity: 1; animation: none; }
   .js .reveal, .js .reveal.reveal-left, .js .reveal.reveal-right, .js .reveal.reveal-scale, .js .reveal.reveal-zoom { opacity: 1; transform: none; transition: none; }
-  .timeline-fill, .scroll-progress { animation: none; }
+  .scroll-progress { display: none; }
   .marquee-track, .float-slow { animation: none; }
   .lift:hover { transform: none; }
 }

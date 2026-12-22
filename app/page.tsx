@@ -3,6 +3,7 @@ import {
   Award,
   BadgeCheck,
   Bot,
+  Braces,
   Briefcase,
   Camera,
   Cpu,
@@ -12,6 +13,7 @@ import {
   FileText,
   FolderGit2,
   GraduationCap,
+  Handshake,
   Layout,
   Mail,
   MapPin,
@@ -28,6 +30,7 @@ import {
 import LiveBoard from "./components/LiveBoard";
 import Navbar from "./components/Navbar";
 import RevealObserver from "./components/RevealObserver";
+import GsapEffects from "./components/GsapEffects";
 import Photo from "./components/Photo";
 import ProjectPreview from "./components/ProjectPreview";
 import CvMenu from "./components/CvMenu";
@@ -51,8 +54,10 @@ const skillIcons: Record<string, LucideIcon> = {
   Backend: Server,
   Database: Database,
   "Auth & security": ShieldCheck,
-  Tools: Wrench,
-  Also: Cpu,
+  "Tools & deployment": Wrench,
+  Languages: Braces,
+  Engineering: Cpu,
+  "Ways of working": Handshake,
 };
 
 const uniIcons: Record<string, LucideIcon> = { waves: Waves, camera: Camera, route: Route, music: Music };
@@ -116,6 +121,7 @@ export default function Home() {
       <div className="scroll-progress" aria-hidden />
       <Navbar />
       <RevealObserver />
+      <GsapEffects />
 
       <main id="top">
         {/* Hero */}
@@ -188,7 +194,7 @@ export default function Home() {
                 <ul className="mt-8 grid gap-3 min-[560px]:max-md:grid-cols-3 xl:grid-cols-3">
                   {[
                     { icon: Briefcase, label: "3 internships", sub: "Full-stack, front-end, teaching" },
-                    { icon: FolderGit2, label: "9 web projects", sub: "All on GitHub" },
+                    { icon: FolderGit2, label: "9 web projects", sub: "8 with live demos" },
                     { icon: Award, label: "IEEEP presenter", sub: "National seminar, 2026" },
                   ].map((f, i) => (
                     <li key={f.label} style={delay(i)} className="reveal lift flex items-center gap-3 rounded-xl bg-surface p-3.5 ring-1 ring-line">
@@ -244,7 +250,7 @@ export default function Home() {
             </div>
 
             <h3 className="reveal mt-16 font-display text-[24px] font-semibold">What I work with</h3>
-            <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {skills.map((s, i) => {
                 const Icon = skillIcons[s.group] ?? Cpu;
                 return (
@@ -344,7 +350,7 @@ export default function Home() {
                           className={`absolute -inset-3 -z-0 rounded-2xl ${i % 2 ? "bg-amber/15" : "bg-brand/15"} rotate-[-2deg]`}
                         />
                         <div className="relative">
-                          <ProjectPreview kind={p.preview} url={previewUrl[p.preview]} image={p.image} />
+                          <ProjectPreview kind={p.preview} url={p.live ? new URL(p.live).host : previewUrl[p.preview]} image={p.image} />
                         </div>
                       </div>
                     </div>
@@ -398,23 +404,33 @@ export default function Home() {
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {more.map((m, i) => (
                 <li key={m.name} style={delay(i)} className="reveal reveal-scale">
-                  <a
-                    href={m.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="lift group flex h-full items-start justify-between gap-4 rounded-xl bg-surface p-5 ring-1 ring-line hover:ring-brand/50"
-                  >
-                    <span>
-                      <span className="block font-semibold">{m.name}</span>
-                      <span className="mt-1 block text-[15px] text-muted">{m.what}</span>
-                      <span className="mt-2 block text-[13.5px] font-medium text-brand-dark">{m.stack}</span>
-                    </span>
-                    <ArrowUpRight
-                      size={18}
-                      className="shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
-                      aria-label="Open on GitHub"
-                    />
-                  </a>
+                  <div className="lift flex h-full flex-col rounded-xl bg-surface p-5 ring-1 ring-line hover:ring-brand/50">
+                    <p className="font-semibold">{m.name}</p>
+                    <p className="mt-1 text-[15px] text-muted">{m.what}</p>
+                    <p className="mt-2 text-[13.5px] font-medium text-brand-dark">{m.stack}</p>
+                    <div className="mt-auto flex flex-wrap gap-2 pt-4">
+                      <a
+                        href={m.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View code for ${m.name}`}
+                        className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[14px] font-medium ring-1 ring-line hover:bg-bg"
+                      >
+                        <GitHubIcon size={15} /> View code
+                      </a>
+                      {m.live && (
+                        <a
+                          href={m.live}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Live demo of ${m.name}`}
+                          className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[14px] font-medium text-brand-dark ring-1 ring-brand/40 hover:bg-brand-soft"
+                        >
+                          <Eye size={15} aria-hidden /> Live demo
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 </li>
               ))}
               <li style={delay(more.length)} className="reveal reveal-scale">
@@ -593,7 +609,10 @@ export default function Home() {
 
       <footer className="bg-navy text-white/60">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-[14px] sm:px-8">
-          <p>© 2026 Syed Shaheer Ahmed</p>
+          <div>
+            <p>© 2026 Syed Shaheer Ahmed</p>
+            <p className="mt-1 text-[13px] text-white/45">Built with Next.js, TypeScript, Tailwind CSS v4 and GSAP</p>
+          </div>
           <div className="flex items-center gap-4">
             <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-white">
               <GitHubIcon />

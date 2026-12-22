@@ -6,7 +6,7 @@ type Col = 0 | 1 | 2;
 type Card = { id: string; title: string; note: string };
 
 const CARDS: Card[] = [
-  { id: "orbit", title: "Orbit", note: "Real-time boards" },
+  { id: "pulse", title: "Pulse", note: "Social feed, live" },
   { id: "ledger", title: "Ledger", note: "OAuth + sessions" },
   { id: "snip", title: "Snip", note: "Click analytics" },
   { id: "next", title: "Your next project", note: "Open to work" },
@@ -21,10 +21,10 @@ const STEPS: {
   cursor: { col: Col; row: number };
   status: string;
 }[] = [
-  { at: { orbit: 2, ledger: 2, snip: 1, next: 0 }, cursor: { col: 1, row: 0 }, status: "typing" },
-  { at: { orbit: 2, ledger: 2, snip: 2, next: 0 }, fresh: "snip", cursor: { col: 2, row: 2 }, status: "Snip moved to Shipped" },
-  { at: { orbit: 2, ledger: 2, snip: 2, next: 0 }, cursor: { col: 0, row: 0 }, status: "Snip moved to Shipped" },
-  { at: { orbit: 2, ledger: 2, snip: 2, next: 1 }, fresh: "next", cursor: { col: 1, row: 0 }, status: "Your next project moved to Building" },
+  { at: { pulse: 2, ledger: 2, snip: 1, next: 0 }, cursor: { col: 1, row: 0 }, status: "typing" },
+  { at: { pulse: 2, ledger: 2, snip: 2, next: 0 }, fresh: "snip", cursor: { col: 2, row: 2 }, status: "Snip moved to Shipped" },
+  { at: { pulse: 2, ledger: 2, snip: 2, next: 0 }, cursor: { col: 0, row: 0 }, status: "Snip moved to Shipped" },
+  { at: { pulse: 2, ledger: 2, snip: 2, next: 1 }, fresh: "next", cursor: { col: 1, row: 0 }, status: "Your next project moved to Building" },
 ];
 
 const ROW_H = 68;
@@ -43,7 +43,7 @@ export default function LiveBoard() {
 
   return (
     <figure
-      aria-label="A small project board showing Orbit, Ledger and Snip shipped, and your next project moving into Building"
+      aria-label="A small project board showing Pulse, Ledger and Snip shipped, and your next project moving into Building"
       className="light-scope relative w-full rounded-2xl border border-white/10 bg-surface p-4 text-fg shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)]"
     >
       <div className="mb-4 flex items-center justify-between gap-3">
